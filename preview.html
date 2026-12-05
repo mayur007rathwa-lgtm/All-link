@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2d6b">
+<title>Bodeli Division | Quick Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2d6b;--navy2:#123f91;--saffron:#f28c1c;--green:#138a3e;
+    --bg:#f3f5f9;--card:#fff;--text:#14213d;--muted:#5f6b7f;--line:#e3e8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{font-family:"Poppins","Noto Sans Gujarati","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35}
+  .guj{font-family:"Noto Sans Gujarati","Poppins",sans-serif}
+
+  /* top company strip */
+  .strip{background:#fff;border-bottom:1px solid var(--line)}
+  .strip .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .emblem{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 3px #fff,0 0 0 5px var(--saffron)}
+  .emblem svg{width:26px;height:26px}
+  .co{min-width:0}
+  .co .g{font-size:14px;font-weight:600;color:var(--navy)}
+  .co .e{font-size:11.5px;color:var(--muted);letter-spacing:.2px}
+  .co .e b{color:var(--navy);font-weight:600}
+  .tri{height:4px;background:linear-gradient(90deg,var(--saffron) 0 33.3%,#fff 33.3% 66.6%,var(--green) 66.6%)}
+
+  /* division banner */
+  .banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 70%,#1d5bc4 100%)}
+  .banner .in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:22px 16px 54px}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:20px}
+  .tag i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+  .banner h1{font-size:24px;font-weight:700;margin-top:10px;letter-spacing:.2px}
+  .banner h1 span{color:#ffc46b}
+  .banner .sub{font-size:13px;color:#cfdcf5;margin-top:2px}
+  .person{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .av{flex:0 0 40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .person .n{font-weight:600;font-size:14.5px}
+  .person .r{font-size:12px;color:#cfdcf5}
+  .towers{position:absolute;right:-10px;bottom:0;width:340px;max-width:70%;opacity:.18;z-index:0}
+
+  /* layout */
+  .wrap{max-width:1100px;margin:-30px auto 0;padding:0 16px 28px;position:relative;z-index:2}
+  .bar{display:flex;gap:10px;align-items:stretch}
+  .search{position:relative;flex:1;min-width:0}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--navy2)}
+  .search input{width:100%;padding:13px 14px 13px 42px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--text);
+    box-shadow:0 8px 24px rgba(11,45,107,.12);outline:none}
+  .search input:focus{border-color:var(--navy2)}
+  .date{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:11.5px;color:var(--muted);
+    box-shadow:0 8px 24px rgba(11,45,107,.12);display:flex;flex-direction:column;justify-content:center}
+  .date b{color:var(--navy);font-size:13px}
+
+  section{margin-top:24px}
+  .head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line);position:relative}
+  .head::after{content:"";position:absolute;left:0;bottom:-2px;width:70px;height:2px;background:var(--saffron)}
+  .mine .head::after{background:var(--green)}
+  .head h2{font-size:16px;font-weight:600;color:var(--navy)}
+  .head .c{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.banner h1{font-size:30px}}
+  a.card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s,border-color .15s}
+  a.card:hover,a.card:active{transform:translateY(-2px);border-color:var(--navy2);box-shadow:0 8px 18px rgba(11,45,107,.12)}
+  .ic{flex:0 0 40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--tone)}
+  .ic svg{width:21px;height:21px}
+  .t{min-width:0}
+  .t b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+  .t small{display:block;font-size:11px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .mine a.card{border-left:3px solid var(--green)}
+
+  .empty{display:none;text-align:center;color:var(--muted);padding:24px;font-size:14px}
+  footer{border-top:1px solid var(--line);background:#fff;text-align:center;padding:14px 16px;font-size:11.5px;color:var(--muted)}
+  footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="in">
+  <div class="emblem"><svg viewBox="0 0 24 24" fill="#ffc46b"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  <div class="co">
+    <div class="g guj">મધ્ય ગુજરાત વીજ કંપની લિમિટેડ</div>
+    <div class="e"><b>MGVCL</b> · Madhya Gujarat Vij Company Ltd.</div>
+  </div>
+</div></div>
+<div class="tri"></div>
+
+<div class="banner">
+  <svg class="towers" viewBox="0 0 340 140" fill="none" stroke="#fff" stroke-width="2">
+    <path d="M60 140 80 30 100 140M70 85h20M65 110h30M80 30l-24 14h48zM80 30v-10"/>
+    <path d="M200 140 225 20 250 140M212 80h26M206 110h38M225 20l-30 16h60zM225 20V8"/>
+    <path d="M56 44Q140 70 195 36M104 44Q160 66 255 36M0 60Q30 50 56 44"/>
+    <path d="M255 36Q300 50 340 46"/>
+  </svg>
+  <div class="in">
+    <span class="tag"><i></i>O&amp;M · Bodeli Division</span>
+    <h1>Bodeli Division <span>Quick Links</span></h1>
+    <p class="sub">All MGVCL portals &amp; division tools in one place</p>
+    <div class="person">
+      <div class="av">MR</div>
+      <div><div class="n">Mayur C Rathava</div><div class="r">JE Tech, Division Office, Bodeli</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="bar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search links... (e.g. GEDA)">
+    </label>
+    <div class="date" id="date"></div>
+  </div>
+
+  <section id="s-quick"><div class="head"><h2>Quick Links</h2><span class="c" id="c-quick"></span></div><div class="grid" id="g-quick"></div></section>
+  <section id="s-mine" class="mine"><div class="head"><h2>Mayur C Rathava's Work Tools</h2><span class="c" id="c-mine"></span></div><div class="grid" id="g-mine"></div></section>
+  <p class="empty" id="empty">No link found. Try another word.</p>
+</div>
+
+<footer>Designed by <b>Mayur C Rathava</b> · MGVCL Bodeli Division</footer>
+
+<script>
+/* ---- icon set (24x24 line icons) ---- */
+var I={
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ landmark:'<path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+ gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><circle cx="12" cy="18" r="1.4"/>',
+ alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ filecheck:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
+ homesun:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5"/><path d="M18 2v1.5M21 4.5l-1 1M15 4.5l1 1"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6z"/>',
+ drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+ building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h6"/>',
+ plug:'<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>',
+ shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8.5a2 2 0 0 1 4 0V10"/>',
+ bars:'<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="6" width="3" height="12"/><rect x="16" y="9" width="3" height="9"/>',
+ tower:'<path d="M8 22 12 2l4 20M9.5 14h5M10.5 9h3M6 6h12M12 2v4"/>',
+ pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+ signal:'<path d="M5 20v-3M10 20v-7M15 20v-11M20 20V5"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+ radio:'<circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+ panel:'<path d="M4 14 6 4h12l2 10z"/><path d="M5 9h14M10 4l-1 10M14 4l1 10M12 14v5M8 21h8"/>',
+ book:'<path d="M4 4h10a4 4 0 0 1 4 4v13H8a4 4 0 0 1-4-4z"/><path d="M4 17a4 4 0 0 1 4-4h10"/>',
+ pie:'<path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+ folder:'<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/>'
+};
+/* category colours: tone / tint */
+var C={
+ core:['#0b2d6b','#e6edf9'], solar:['#c2410c','#fff1e3'], meter:['#6d28d9','#f1eafe'],
+ govt:['#0f766e','#e2f5f2'], report:['#b91c1c','#fde9e9'], mine:['#138a3e','#e4f5ea']
+};
+var QUICK=[
+ ['E-Urja','http://otpauthmg.guvnl.in:8240/register/login.php','bolt','core'],
+ ['LT Billing','http://mgbill.eurja.co.in:8010/ltbill/','receipt','core'],
+ ['E-Mail Service','https://mail.guvnl.com/static/login/','mail','core'],
+ ['HelpDesk','https://helpdesk.guvnl.in/','headset','core'],
+ ['GEO URJA','https://discom.geourja.com/auth/login','map','govt'],
+ ['e-Sarkar','https://esarkar.gujarat.gov.in/login.jsp','landmark','govt'],
+ ['MDM','https://mdm.mgvclinfra.in/ouaf/loginPage.jsp','gauge','meter','Smart Meter MDM'],
+ ['OMS','https://smartoms.geourja.com/','alert','core','Outage Management'],
+ ['GEDA Portal','https://srtgeda.gujarat.gov.in/','sun','solar'],
+ ['GEDA Reporting Link','https://mandanka17315.github.io/GEDA-Release-Order-BOMC/','filecheck','solar'],
+ ['PM Suryaghar','https://pmsuryaghar.gov.in/#/','homesun','solar'],
+ ['SKY Portal','https://sky.guvnl.in/login.html','sprout','solar'],
+ ['PM KUSUM','https://pmkusum.guvnl.com/GJ/landing.html','drop','solar'],
+ ['MGVCL Intranet','http://10.0.0.72/new/pages/home.php','building','core'],
+ ['DAR Portal','http://10.0.0.72/dar_login.php','clipboard','core'],
+ ['E-Vidhyut Seva','https://portal.guvnl.in/login.php?err=202','plug','core'],
+ ['Admin Portal','https://portal.guvnl.in/admin/site/login.php','shield','core'],
+ ['SM Pendency Dashboard','https://lookerstudio.google.com/u/0/reporting/879d36c5-d365-4efc-982d-03ba60216255/page/p_6pcmhyviyd','bars','meter'],
+ ['Urja Vitaran Portal','https://mgvcl.co.in:8085/SMTDS/Login.php','tower','core'],
+ ['Smart Meter OUA Tool','https://analytics.mgvclinfra.in/analytics','pulse','meter'],
+ ['MGVCL Proposal Format','https://mandanka17315.github.io/MGVCL-Proposal-Tool/','doc','report','Proposal & SWO (by AHM)'],
+ ['BOM Smart Meter Report','https://mandanka17315.github.io/BOM-Smart-Meter-Report/','signal','meter','Baroda O&M Circle']
+];
+var MINE=[
+ ['RE Progress Dashboard','https://re-app.floot.app/login','trend','mine'],
+ ['RE Daily Reporting','https://bodeli-division-report.floot.app','edit','mine'],
+ ['RDSS Daily Reporting','https://rdss-bodeli-report.floot.app/','radio','mine'],
+ ['Solar Camp Daily Reporting','https://mayur007rathwa-lgtm.github.io/solar-camp/','panel','mine'],
+ ['Master File Dashboard','https://mayur007rathwa-lgtm.github.io/bodeli-ledger-dashboard/','book','mine'],
+ ['Solar MIS Summary','https://bodeli-solar.floot.app/','pie','mine'],
+ ['Circulars Folder','https://drive.google.com/drive/folders/1OioY33pYDCLk5wReJS7yVPEX38BJALGx','folder','mine']
+];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(list,id){
+  document.getElementById(id).innerHTML=list.map(function(l){
+    var c=C[l[3]];
+    return '<a class="card" href="'+l[1]+'" target="_blank" rel="noopener" style="--tone:'+c[0]+';--tint:'+c[1]+'">'+
+      '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[l[2]]+'</svg></span>'+
+      '<span class="t"><b>'+esc(l[0])+'</b>'+(l[4]?'<small>'+esc(l[4])+'</small>':'')+'</span></a>';
+  }).join('');
+}
+render(QUICK,'g-quick');render(MINE,'g-mine');
+document.getElementById('c-quick').textContent=QUICK.length+' links';
+document.getElementById('c-mine').textContent=MINE.length+' tools';
+var d=new Date();
+document.getElementById('date').innerHTML='<b>'+d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})+'</b>'+d.toLocaleDateString('en-IN',{weekday:'short',year:'numeric'});
+document.getElementById('q').addEventListener('input',function(){
+  var t=this.value.toLowerCase().trim(),n=0;
+  ['quick','mine'].forEach(function(k){
+    var m=0;document.querySelectorAll('#g-'+k+' a').forEach(function(a){var ok=a.textContent.toLowerCase().indexOf(t)>-1;a.style.display=ok?'':'none';if(ok)m++;});
+    document.getElementById('s-'+k).style.display=m?'':'none';n+=m;
+  });
+  document.getElementById('empty').style.display=n?'none':'block';
+});
+</script>
+</body>
+</html>
