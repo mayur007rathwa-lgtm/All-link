@@ -111,23 +111,41 @@
   .mine a.card:nth-child(7n+5){--c1:#0f766e;--c2:#14b8a6}
   .mine a.card:nth-child(7n+6){--c1:#e11d48;--c2:#fb7185}
   .mine a.card:nth-child(7n+7){--c1:#4f46e5;--c2:#818cf8}
+
+  /* Division banner (from Figma design) */
+  header.dban{background:linear-gradient(135deg,#06143d 0%,#0a1f5c 50%,#1d4ed8 100%);padding:24px 16px 58px}
+  header.dban::before,header.dban::after{display:none}
+  header.dban .towers{position:absolute;right:-10px;bottom:0;width:300px;max-width:75%;opacity:.14;z-index:0;pointer-events:none}
+  .dtag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.8px;color:#fff;padding:4px 12px;border-radius:20px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+  .dtag i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+  header.dban h1{font-size:clamp(19px,6.2vw,24px);margin-top:12px;white-space:nowrap}
+  header.dban h1 span{color:#ffc46b}
+  .person{display:inline-flex;align-items:center;gap:10px;margin-top:12px;text-align:left}
+  .person .av{flex:0 0 42px;height:42px;border-radius:50%;background:#0a1f5c;border:2.5px solid #f59e0b;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .person b{display:block;font-size:15px;font-weight:600;color:#fff}
+  .person small{display:block;font-size:12px;color:#cfe3ff}
+  header.dban .greet{margin-top:10px;color:#fbbf24;font-weight:500}
+  @media(min-width:640px){header.dban h1{font-size:30px}}
 </style>
 </head>
 <body>
 <div class="mg"><div class="in">
   <div class="em"><svg viewBox="0 0 24 24" fill="#ffc46b"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-  <div><div class="g">મધ્ય ગુજરાત વીજ કંપની લિમિટેડ</div><div class="e"><b>MGVCL</b> · Madhya Gujarat Vij Company Ltd. · Bodeli Division</div></div>
+  <div><div class="g">મધ્ય ગુજરાત વીજ કંપની લિમિટેડ</div><div class="e"><b>MGVCL</b> · Madhya Gujarat Vij Company Ltd.</div></div>
 </div></div>
 <div class="tri"></div>
-<header>
-  <div class="bolt">⚡</div>
+<header class="dban">
+  <svg class="towers" viewBox="0 0 340 140" fill="none" stroke="#fff" stroke-width="2"><path d="M60 140 80 30 100 140M70 85h20M65 110h30M80 30l-24 14h48z"/><path d="M200 140 225 20 250 140M212 80h26M206 110h38M225 20l-30 16h60z"/><path d="M56 44Q140 70 195 36M104 44Q160 66 255 36M0 60Q30 50 56 44M255 36Q300 50 340 46"/></svg>
   <div class="hwrap">
-    <div class="logo"><span>MR</span></div>
-    <h1>Mayur C Rathava</h1>
-    <div class="role">⚡ JE Tech · Division Office, Bodeli</div>
+    <span class="dtag"><i></i>O&amp;M · BODELI DIVISION</span>
+    <h1>Bodeli Division <span>Quick Links</span></h1>
+    <div class="person">
+      <div class="av">MR</div>
+      <div class="pn"><b>Mayur C Rathava</b><small>JE Tech · Division Office, Bodeli</small></div>
+    </div>
     <p class="greet" id="greet">Welcome</p>
   </div>
-  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#eef2fb" id="wavepath" d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
 </header>
 
 <div class="wrap">
@@ -195,10 +213,10 @@
     var d=new Date(),h=d.getHours();
     var g=h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';
     var dt=d.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});
-    document.getElementById('greet').innerHTML=g+' ☀️ · <b>'+dt+'</b>';
+    document.getElementById('greet').textContent=g+'  ·  '+dt;
   })();
   // wave colour follows theme
-  if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches){document.getElementById('wavepath').setAttribute('fill','#0b1222');}
+  
   // search
   document.getElementById('q').addEventListener('input',function(){
     var t=this.value.toLowerCase().trim(),shown=0;
