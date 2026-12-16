@@ -127,6 +127,16 @@
   .person small{display:block;font-size:12px;color:#cfe3ff}
   header.dban .greet{margin-top:10px;color:#fbbf24;font-weight:500}
   @media(min-width:640px){header.dban h1{font-size:30px}}
+
+  /* rotating glowing welcome line (preview) */
+  .welcome{position:relative;margin:14px auto 0;max-width:640px;min-height:46px;display:flex;align-items:center;justify-content:center}
+  .welcome p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:0 6px;font-size:14px;font-weight:600;line-height:1.35;
+    color:#ffe6a8;text-shadow:0 0 6px rgba(255,196,107,.9),0 0 16px rgba(245,158,11,.7),0 0 28px rgba(245,158,11,.45);
+    opacity:0;transition:opacity 1s ease;animation:glow 2.4s ease-in-out infinite alternate}
+  .welcome p.gu{font-family:"Noto Sans Gujarati","Poppins",sans-serif}
+  .welcome p.on{opacity:1}
+  @keyframes glow{to{text-shadow:0 0 8px rgba(255,214,140,1),0 0 22px rgba(245,158,11,.9),0 0 40px rgba(245,158,11,.6)}}
+  @media(prefers-reduced-motion:reduce){.welcome p{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -143,6 +153,13 @@
     <div class="person">
       <div class="av">MR</div>
       <div class="pn"><b>Mayur C Rathava</b><small>JE Tech · Division Office, Bodeli</small></div>
+    </div>
+    <div class="welcome" id="welcome">
+      <p class="on">⚡ Welcome to MGVCL Bodeli Division – Powering Progress, Serving with Pride.</p>
+      <p>⚡ Reliable Power, Responsive Service – Always at Your Service.</p>
+      <p>⚡ Smart Work, Swift Service – One Link for All Division Needs.</p>
+      <p>⚡ Committed to Uninterrupted Supply and Consumer Satisfaction.</p>
+      <p>⚡ Save Electricity, Ensure Safety – Use Power Wisely.</p>
     </div>
     <p class="greet" id="greet">Welcome</p>
   </div>
@@ -228,6 +245,9 @@
     });
     document.getElementById('empty').style.display=shown?'none':'block';
   });
+</script>
+<script>
+(function(){var p=document.querySelectorAll('#welcome p'),i=0;setInterval(function(){p[i].classList.remove('on');i=(i+1)%p.length;p[i].classList.add('on');},5000);})();
 </script>
 </body>
 </html>
