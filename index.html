@@ -137,6 +137,13 @@
   .welcome p.on{opacity:1}
   @keyframes glow{to{text-shadow:0 0 8px rgba(255,214,140,1),0 0 22px rgba(245,158,11,.9),0 0 40px rgba(245,158,11,.6)}}
   @media(prefers-reduced-motion:reduce){.welcome p{animation:none;transition:none}}
+
+  /* A H Mandanka's tools section */
+  .ahm .sec-title .dot{background:linear-gradient(135deg,#0f766e,#14b8a6);box-shadow:0 6px 14px rgba(20,184,166,.35)}
+  .ahm a.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#0f766e,#22d3ee) border-box;border:2px solid transparent}
+  .ahm a.card::after{color:#0f766e}
+  .ahm a.card::before{content:"AHM";position:absolute;top:12px;right:30px;font-size:9px;font-weight:700;letter-spacing:.6px;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6);padding:2px 6px;border-radius:6px}
+  .ahm .ic{background:linear-gradient(135deg,#0f766e,#22d3ee)}
 </style>
 </head>
 <body>
@@ -174,7 +181,7 @@
   <!-- ===== SECTION 2 : MAYUR'S OWN LINKS / APPS =====
        To add a new app: copy one <a ...> line below and change the name and URL. -->
   <section class="mine">
-    <div class="sec-title"><span class="dot">⭐</span><h2>Mayur C Rathava's Work Tools</h2><span class="count">9 apps</span></div>
+    <div class="sec-title"><span class="dot">⭐</span><h2>Mayur C Rathava's Work Tools</h2><span class="count">8 apps</span></div>
     <div class="grid">
       <a class="card" href="https://re-app.floot.app/login" target="_blank" rel="noopener"><span class="ic">📈</span>RE Progress Dashboard</a>
       <a class="card" href="https://bodeli-division-report.floot.app" target="_blank" rel="noopener"><span class="ic">📝</span>RE Daily Reporting</a>
@@ -183,14 +190,23 @@
       <a class="card" href="https://mayur007rathwa-lgtm.github.io/bodeli-ledger-dashboard/" target="_blank" rel="noopener"><span class="ic">🗂️</span>Master file &amp; Arrears Dashboard</a>
       <a class="card" href="https://bodeli-solar.floot.app/" target="_blank" rel="noopener"><span class="ic">🔆</span>Solar MIS Summary</a>
       <a class="card" href="https://mayur007rathwa-lgtm.github.io/mgvcl-circular/" target="_blank" rel="noopener"><span class="ic">📜</span>Circulars App</a>
-      <a class="card" href="https://mandanka17315.github.io/GEDA-Release-Order-BOMC/" target="_blank" rel="noopener"><span class="ic">📑</span>GEDA Reporting Link</a>
       <a class="card" href="https://mayur007rathwa-lgtm.github.io/kutir-jyot-dashboard/" target="_blank" rel="noopener"><span class="ic">💡</span>Kutir Jyot Portal</a>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3 : A H MANDANKA'S TOOLS ===== -->
+  <section class="ahm">
+    <div class="sec-title"><span class="dot">🛠️</span><h2>A H Mandanka's Tools</h2><span class="count">3 tools</span></div>
+    <div class="grid">
+      <a class="card" href="https://mandanka17315.github.io/GEDA-Release-Order-BOMC/" target="_blank" rel="noopener"><span class="ic">📑</span>GEDA Reporting Link</a>
+      <a class="card" href="https://mandanka17315.github.io/MGVCL-Proposal-Tool/" target="_blank" rel="noopener"><span class="ic">📄</span><span>MGVCL Proposal Format<small>Proposal &amp; SWO</small></span></a>
+      <a class="card" href="https://mandanka17315.github.io/BOM-Smart-Meter-Report/" target="_blank" rel="noopener"><span class="ic">📶</span><span>BOM Smart Meter Report<small>Baroda O&amp;M Circle</small></span></a>
     </div>
   </section>
 
   <!-- ===== SECTION 1 : COMMON QUICK LINKS ===== -->
   <section>
-    <div class="sec-title"><span class="dot">🔗</span><h2>Quick Links</h2><span class="count">22 links</span></div>
+    <div class="sec-title"><span class="dot">🔗</span><h2>Quick Links</h2><span class="count">20 links</span></div>
     <div class="grid">
       <a class="card" href="http://otpauthmg.guvnl.in:8240/register/login.php" target="_blank" rel="noopener"><span class="ic g1">⚡</span>E-Urja</a>
       <a class="card" href="http://mgbill.eurja.co.in:8010/ltbill/" target="_blank" rel="noopener"><span class="ic g2">🧾</span>LT Billing</a>
@@ -212,8 +228,6 @@
       <a class="card" href="https://lookerstudio.google.com/u/0/reporting/879d36c5-d365-4efc-982d-03ba60216255/page/p_6pcmhyviyd" target="_blank" rel="noopener"><span class="ic g2">📊</span>SM Pendency Dashboard</a>
       <a class="card" href="http://10.0.0.73:8085/uvsp/login.php" target="_blank" rel="noopener"><span class="ic g1">📊</span>Urja Vitran Samiksha Portal</a>
       <a class="card" href="https://analytics.mgvclinfra.in/analytics" target="_blank" rel="noopener"><span class="ic g6">📈</span>Smart Meter OUA Tool</a>
-      <a class="card" href="https://mandanka17315.github.io/MGVCL-Proposal-Tool/" target="_blank" rel="noopener"><span class="ic g2">📄</span><span>MGVCL Proposal Format<small>Proposal &amp; SWO (by AHM)</small></span></a>
-      <a class="card" href="https://mandanka17315.github.io/BOM-Smart-Meter-Report/" target="_blank" rel="noopener"><span class="ic g1">📶</span><span>BOM Smart Meter Report<small>Baroda O&amp;M Circle</small></span></a>
     </div>
   </section>
 
