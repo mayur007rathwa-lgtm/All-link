@@ -197,7 +197,7 @@
       x+=bw+1;
     }
     // clock tower
-    var tx=W*0.14,tw=Math.max(22,W*0.06),th=H*0.22,ty=horizon-th;
+    var tx=W*0.14,tw=Math.min(40,Math.max(22,W*0.06)),th=H*0.22,ty=horizon-th;
     c.fillStyle='#120f1c';c.fillRect(tx-tw/2,ty,tw,th);
     c.beginPath();c.moveTo(tx-tw/2-3,ty);c.lineTo(tx,ty-tw*1.4);c.lineTo(tx+tw/2+3,ty);c.fill();
     var cr=tw*0.34,cyy=ty+tw*0.75;
@@ -215,7 +215,7 @@
     c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
     c.font='italic 800 '+f1+'px Georgia,"Times New Roman",serif';c.fillText('Happy New Year',W/2,H*0.30);
     c.font='900 '+f2+'px Georgia,"Times New Roman",serif';c.fillText(YEAR,W/2,H*0.30+f1*0.55+f2*0.55);
-    var data=c.getImageData(0,0,W,H).data,step=W<500?2:3;glitter=[];
+    var data=c.getImageData(0,0,W,H).data,step=2;glitter=[];
     var yCut=H*0.30+f1*0.6;
     for(var y=0;y<H;y+=step)for(var x=0;x<W;x+=step){
       if(data[(y*W+x)*4+3]>128){
@@ -278,7 +278,7 @@
         var tw=.55+.45*Math.sin(t*6+q.ph);
         if(q.gold)cx.fillStyle='rgba(255,'+(200+40*tw|0)+','+(90*tw|0)+','+(.55+.45*tw)+')';
         else cx.fillStyle='rgba(255,250,240,'+(.6+.4*tw)+')';
-        cx.fillRect(x,y,q.s*(W<500?1.4:2),q.s*(W<500?1.4:2));
+        cx.fillRect(x,y,q.s*1.5,q.s*1.5);
         if(e===1&&Math.random()<.004){cx.fillStyle='rgba(255,255,255,.9)';cx.fillRect(x-3,y,7,1);cx.fillRect(x,y-3,1,7);}
       }
     }
