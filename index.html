@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a1f5c">
 <title>Mayur C Rathava | Quick Links</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@600&family=Anek+Latin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eef2fb;--card:#ffffff;--text:#13203b;--muted:#64748b;--border:rgba(15,40,100,.08);
@@ -261,6 +261,102 @@
   .wo-t.k3 button{padding:10px 8px}.wo-t.k3 small{font-weight:600;color:#257de0}
   @media(min-width:640px){.fd-f.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(min-width:640px){.wo-t.k3{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+  /* ===== animated dashboard design: 1 Sunrise, 2 Night grid (body.night) ===== */
+  body.stats{--bg:#fff;--card:#fff;--text:#16203a;--muted:#55607a;--border:#dfe4ee;--pe:#d9570b;--nw:#1f5fd6;--mo:#c2255c;--ac:#1f5fd6;--on:#fff;--soft:#f3f5fa;
+    --s1:#243b8f;--s2:#e8705a;--s3:#ffc36b;--hill1:#a7506e;--hill2:#5b3568;--gnd:#2a1f4d;--dark:#1d1740;--disc:#fff0b8;--halo:rgba(255,232,160,.35);--win:#ffd75e;--wire:#2b2154;--pulse:#fff3b0;
+    background:var(--bg);color-scheme:light;font-family:"Anek Latin","Poppins","Segoe UI",sans-serif;font-size:16px}
+  body.stats.night{--bg:#0c1430;--card:#15204a;--text:#eef2ff;--muted:#a9b4d6;--border:#2a3768;--pe:#e0701f;--nw:#3f86ee;--mo:#dd4f83;--ac:#3f86ee;--on:#fff;--soft:#111a3d;
+    --s1:#070c22;--s2:#14225c;--s3:#2b4394;--hill1:#16245a;--hill2:#101a45;--gnd:#0a1130;--dark:#4a62b8;--disc:#f2f4ff;--halo:rgba(200,214,255,.14);--win:#ffd75e;--wire:#5e78d1;--pulse:#9be8ff;color-scheme:dark}
+  body.stats :is(button,input,select){font-family:inherit}
+  .pv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+  .pv button{font:inherit;min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid #13203b;background:transparent;color:#13203b;cursor:pointer}
+  .pv button[aria-pressed=true]{background:#13203b;color:#fff}
+  body:not(.stats) .pv button{display:none}
+  .ds-top{position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 62%,var(--s3) 84%)}
+  .ds-top>div{position:relative;z-index:1;padding-bottom:0}
+  .ds-top h1{font-size:clamp(30px,8.6vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+  .ds-top p{font-size:16px;color:#fff;margin-top:4px}
+  .sc{display:block;width:100%;max-width:760px;margin:-6px auto 0;overflow:visible}
+  .sc .h1{fill:var(--hill1)}.sc .h2{fill:var(--hill2)}.sc .gr{fill:var(--gnd)}
+  .sc .h1,.sc .h2{transform-box:fill-box;transform-origin:center;transform:scaleX(4)}
+  .sc .st>path,.sc .ho path{fill:var(--dark)}.sc .bx,.sc .lt{fill:var(--nw)!important}.sc .rf{fill:var(--pe)}
+  .sc .ln,.sc .ln path,.sc .st .ln{fill:none!important;stroke:var(--dark);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sc .wi{fill:none;stroke:var(--wire);stroke-width:1.1}
+  .sc .pu{fill:none;stroke:var(--pulse);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 95;animation:flow 2.8s linear infinite}
+  .sc .p2{animation-delay:-1.4s}
+  .sc .disc{fill:var(--disc)}.sc .halo{fill:var(--halo)}.sc .w path{fill:var(--win)}
+  .sc .stars{fill:#fff;opacity:0}.night .sc .stars{opacity:.9}
+  .night .sc .ho path,.night .sc .st>path:not(.ln){fill:#26367a}
+  .sun{animation:rise 1.6s cubic-bezier(.2,.8,.3,1) both}
+  .w.b path{animation:lamp .3s both}.w.b path:nth-child(1){animation-delay:1s}.w.b path:nth-child(2){animation-delay:1.25s}.w.b path:nth-child(3){animation-delay:1.5s}.w.b path:nth-child(4){animation-delay:1.75s}.w.b path:nth-child(5){animation-delay:2s}
+  @keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes rise{from{transform:translateY(54px)}}
+  @keyframes lamp{from{opacity:0}}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}}
+  @keyframes grow{from{transform:scaleY(0)}}
+  .flow{position:relative;background:var(--gnd);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-1px auto 0;padding:10px max(8px,calc((100% - 760px)/2)) 20px;text-align:center;color:#fff}
+  .flow>div{display:flex;flex-direction:column}
+  .flow dd{margin:0;font-size:clamp(20px,5.9vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .flow dt{font-size:13px;line-height:1.25;color:#d9dcf2}
+  body.sch .sc,body.wo .sc,body.sch .flow,body.wo .flow{display:none}
+  body.sch .ds-top>div,body.wo .ds-top>div{padding-bottom:22px}
+  .ds-tabs{border-radius:14px;border-color:var(--border);box-shadow:0 6px 18px rgba(10,18,50,.14)}
+  .ds-tabs a{font-size:15px;border-radius:10px;transition:background-color .25s,color .25s}
+  .ds-tabs a[aria-current]{background:var(--ac)}
+  .dstat .sec-title .dot{display:none}
+  .dstat .sec-title h2{font-size:clamp(23px,6vw,30px);font-weight:700;line-height:1.1}
+  .dstat .sec-title .count{font-size:14px;background:var(--soft);border:0;color:var(--text)}
+  #statsView section{margin-top:34px}
+  .ds-tiles button,.fd-cats button,.wo-t button{border-radius:14px;box-shadow:none;border-width:2px;transition:transform .15s,border-color .2s,background-color .2s}
+  .ds-tiles button:active,.fd-cats button:active,.wo-t button:active{transform:scale(.97)}
+  .ds-tiles button{position:relative;--k:var(--nw);min-height:124px;display:flex;flex-direction:column;background:var(--soft);border-color:transparent;animation:up .5s both}
+  .ds-tiles .pe{--k:var(--pe)}.ds-tiles .mo{--k:var(--mo)}
+  .ds-tiles button:nth-child(2){animation-delay:.06s}.ds-tiles button:nth-child(3){animation-delay:.12s}.ds-tiles button:nth-child(4){animation-delay:.18s}.ds-tiles button:nth-child(5){animation-delay:.24s}.ds-tiles button:nth-child(6){animation-delay:.3s}.ds-tiles button:nth-child(7){animation-delay:.36s}.ds-tiles button:nth-child(8){animation-delay:.42s}.ds-tiles button:nth-child(9){animation-delay:.48s}.ds-tiles button:nth-child(10){animation-delay:.54s}
+  .ds-tiles small{font-size:14.5px;font-weight:500;color:var(--muted)}
+  .ds-tiles b{font-size:clamp(25px,7.4vw,31px);font-weight:800;line-height:1.1}
+  .ds-tiles b.none{font-size:16px}
+  .ds-tiles i{font-size:13px;order:3}
+  .sp{order:4;display:flex;align-items:flex-end;gap:3px;height:30px;margin-top:auto;padding-top:6px}
+  .sp span{flex:1;border-radius:2px 2px 0 0;background:var(--k);transform-origin:bottom;animation:grow .7s .5s cubic-bezier(.2,.8,.3,1) both}
+  .ds-tiles button[aria-pressed=true]{background:var(--k);border-color:var(--k);box-shadow:none}
+  .ds-tiles button[aria-pressed=true] *{color:var(--on)}.ds-tiles button[aria-pressed=true] .sp span{background:var(--on)}
+  .ds-box{border-radius:16px;box-shadow:none;border:1.5px solid var(--border)}
+  .ds-box h3{font-size:19px;font-weight:700}
+  .race{position:relative}
+  .rr{position:absolute;left:0;right:0;top:0;height:36px;display:grid;grid-template-columns:112px minmax(0,1fr) 74px;gap:8px;align-items:center;font-size:15px;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+  .rr .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .rr .ds-bar{height:18px;width:100%;background:var(--nw);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.3,.9,.3,1),background-color .3s}
+  .race[data-k=pe] .ds-bar{background:var(--pe)}.race[data-k=mo] .ds-bar{background:var(--mo)}
+  .ds-box summary,.ds-more,.ds-upd{font-size:15px;color:var(--ac)}
+  .ds-scroll table{font-size:14px}
+  .fd-cats button,.wo-t button{background:var(--soft);border-color:transparent}
+  .fd-cats button[aria-pressed=true],.wo-t button[aria-pressed=true]{border-color:var(--ac);background:var(--card);box-shadow:none}
+  .fd-cats b,.wo-t b{font-size:25px;font-weight:800;line-height:1.15}
+  .fd-cats :is(small,i),.wo-t :is(small,i){font-size:13px}.fd-cats small,.wo-t small{font-size:14px;font-weight:600}
+  .wo-t.k3 small{color:var(--text)}
+  .fd{box-shadow:none;border:1.5px solid var(--border);border-radius:14px}
+  .fd summary b{font-size:16px}.fd small{font-size:14px}.fd summary em,.fc summary i,.fd li p i{font-size:14px;color:var(--ac)}
+  .fd[open]>.fc,.fd[open]>ul,.fc details[open]>dl{animation:up .3s both}
+  .fc summary{font-size:15px}.fc dt{font-size:13px}.fc dd{font-size:15px}.fd li p{font-size:15px}
+  .fd-f label{font-size:14px}.ds-none{font-size:15px}
+  .pb{height:6px;margin-top:8px;border-radius:3px;background:var(--border);overflow:hidden}
+  .pb div{height:100%;background:var(--ac);transform-origin:left;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+  .wo-p{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;padding:16px;margin:6px 0 14px;border-radius:16px;background:var(--gnd);color:#fff}
+  .wo-p svg{width:132px;height:132px;transform:rotate(-90deg)}
+  .wo-p circle{fill:none;stroke:rgba(255,255,255,.18);stroke-width:13}
+  #woArc{stroke:var(--win);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.3,1);animation:ring 1.2s cubic-bezier(.3,.9,.3,1)}
+  @keyframes ring{from{stroke-dashoffset:100}}
+  .pc{position:absolute;left:16px;top:16px;width:132px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .pc b{font-size:29px;font-weight:800;line-height:1}.pc small{font-size:14px}
+  #woSum{display:grid;gap:8px}#woSum dt{font-size:14px;color:#d9dcf2}#woSum dd{margin:0;font-size:clamp(19px,5.6vw,26px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .ds-sch>div{font-size:15px;border-radius:14px;box-shadow:none;border:1.5px solid var(--border);animation:up .45s both}.ds-sch p b{font-size:17px}
+  @media(max-width:520px){.ds-tabs a{font-size:14px}}
+  @media(min-width:640px){.rr{grid-template-columns:140px minmax(0,1fr) 90px}#woSum{grid-template-columns:repeat(3,minmax(0,1fr))}.wo-p{gap:32px}}
+  @media(prefers-reduced-motion:reduce){body.stats *{transition:none!important}.sc .pu{display:none}.sc .stars{opacity:0!important}}
+  .ds-top .flow>div{max-width:none;margin:0;padding:0}
+  body.sch .ds-top,body.wo .ds-top{background:linear-gradient(100deg,var(--s1),var(--hill1))}
+  @media(max-width:639px){.wo-t.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.wo-t.k3 button{padding:12px}}
 </style>
 </head>
 <body>
@@ -765,10 +861,24 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
 </div>
 
 <main id="statsView">
-<div class="ds-top"><div><a class="ds-back" href="#home">‹ Back to Quick Links</a><h1>Bodeli Division Statistics</h1><p>Division Office, Bodeli</p></div></div>
+<div class="ds-top"><div><a class="ds-back" href="#home">‹ Back to Quick Links</a><h1>Bodeli Division Statistics</h1><p>Division Office, Bodeli <span id="hMon"></span></p></div><svg class="sc" viewBox="0 0 400 150" aria-hidden="true">
+<g class="stars"><circle cx="28" cy="18" r=".9"/><circle cx="74" cy="34" r=".7"/><circle cx="118" cy="12" r="1"/><circle cx="196" cy="20" r=".8"/><circle cx="232" cy="38" r=".7"/><circle cx="282" cy="14" r="1"/><circle cx="330" cy="30" r=".8"/><circle cx="378" cy="16" r=".9"/></g>
+<g class="sun"><circle class="halo" cx="205" cy="74" r="44"/><circle class="disc" cx="205" cy="74" r="27"/></g>
+<path class="h1" d="M-60 112Q10 74 80 100T210 92T330 96T470 84V150H-60Z"/><path class="h2" d="M-60 126Q40 98 130 118T290 114T470 108V150H-60Z"/>
+<path class="gr" d="M-400 132H800V151H-400Z"/>
+<g class="st"><path d="M22 132V104H50V132Z"/><path class="lt" d="M22 104H50V108H22Z"/><path class="ln" d="M56 132V76M84 132V76M52 80H88M52 86H88M62 80V94M70 80V94M78 80V94"/><path d="M60 112H80V132H60Z"/><path class="ln" d="M64 112V104M70 112V104M76 112V104"/></g>
+<g class="w a"><path d="M27 113h6v7h-6zM38 113h6v7h-6z"/></g>
+<path class="ln tw" d="M136 132L147 46L150 34L153 46L164 132M132 56H168M136 68H164M147 46L156 68L143 84L159 102L139 116M153 46L144 68L157 84L141 102L161 116M132 56L150 44L168 56"/>
+<g class="ln"><path d="M238 132V62M262 132V62M232 66H268M236 92H264"/></g><path class="bx" d="M241 92H259V112H241Z"/><path class="ln" d="M245 92V84M250 92V84M255 92V84"/>
+<g class="ho"><path d="M310 132V112L324 100L338 112V132Z"/><path d="M340 132V106L356 92L372 106V132Z"/><path d="M374 132V116L384 108L394 116V132Z"/></g>
+<g class="rf"><path d="M306 114L324 98L342 114L338 114L324 102L310 114Z"/><path d="M336 108L356 90L376 108L371 108L356 95L341 108Z"/><path d="M371 118L384 106L397 118L393 118L384 110L375 118Z"/></g>
+<g class="w b"><path d="M315 116h6v7h-6z"/><path d="M328 116h6v7h-6z"/><path d="M346 111h7v8h-7z"/><path d="M359 111h7v8h-7z"/><path d="M381 120h6v6h-6z"/></g>
+<path class="wi" d="M70 80Q108 84 132 56M168 56Q204 84 250 66M250 66Q292 98 356 91"/>
+<path class="pu" pathLength="100" d="M70 80Q108 84 132 56L168 56Q204 84 250 66Q292 98 356 91"/><path class="pu p2" pathLength="100" d="M70 80Q108 84 132 56L168 56Q204 84 250 66Q292 98 356 91"/>
+</svg><dl class="flow" id="flow"></dl></div>
 <div class="ds-in">
   <!-- ===== DIVISION STATISTICS + SCHEMES (from Google Sheet, Dashboard tab) ===== -->
-  <nav class="ds-tabs" aria-label="Sections"><a id="tabStat" href="#statistics">📊 Statistics</a><a id="tabSch" href="#schemes">🎯 Scheme Progress</a><a id="tabWo" href="#workorders">📑 Contractor Work Order</a></nav>
+  <nav class="ds-tabs" aria-label="Sections"><a id="tabStat" href="#statistics">Statistics</a><a id="tabSch" href="#schemes">Scheme Progress</a><a id="tabWo" href="#workorders">Contractor Work Order</a></nav>
   <section class="dstat" id="dstat">
     <div class="sec-title"><span class="dot">📊</span><h2>Division Statistics</h2><span class="count" id="dsMonth"></span></div>
     <div class="ds-tiles" id="dsTiles" role="group" aria-label="Choose a figure to see it office-wise"></div>
@@ -801,6 +911,7 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
   <section class="dstat" id="dwo">
     <div class="sec-title"><span class="dot">📑</span><h2>Contractor Work Order</h2><span class="count" id="woCount"></span></div>
     <p class="ds-none">HT/LT line and TC erection work orders, Apr-2025 to 2026</p>
+    <div class="wo-p" id="woP"><svg viewBox="0 0 120 120" role="img" aria-label="Share of order value billed"><circle cx="60" cy="60" r="50"/><circle id="woArc" cx="60" cy="60" r="50" pathLength="100"/></svg><div class="pc"><b id="woPc"></b><small>billed</small></div><dl id="woSum"></dl></div>
     <div class="wo-t k3" id="woTypes" role="group" aria-label="Filter by work type"></div>
     <div class="wo-t" id="woTiles" role="group" aria-label="Filter by status"></div>
     <div class="fd-f four">
@@ -860,7 +971,13 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
   let total;
   for(let i=h+1;i<ROWS.length;i++){if(ROWS[i][0]==='Total'){total=ROWS[i];break;}off.push(ROWS[i]);}
   const chg=ROWS[ROWS.findIndex(r=>r[0]==='Division total')+2]||[];
-  const icons={1:'🏘️',2:'👥',3:'🏭',4:'🗼',5:'🔌',6:'⚡',9:'🏢',10:'🔀',11:'📉',12:'💰'};
+  const kind={1:'pe',2:'pe',3:'pe',4:'nw',5:'nw',6:'nw',9:'nw',10:'nw',11:'mo',12:'mo'}, icons=kind;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // counts a figure up to its final text, keeping its format
+  function count(e,text){const m=/[\d,.]+/.exec(text);cancelAnimationFrame(e._r);if(still||!m){e.textContent=text;return;}
+    const end=num(m[0]),dec=(m[0].split('.')[1]||'').length,t0=performance.now();
+    const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1100)),v=end*(1-(1-p)**4);e.textContent=p<1?text.replace(m[0],v.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec})):text;if(p<1)e._r=requestAnimationFrame(step);};
+    e.textContent=text.replace(m[0],'0');e._r=requestAnimationFrame(step);}
   const ASON={12:'31-12-2026'}; // date of a figure that differs from the month shown
   const has=k=>off.some(r=>/\d/.test(r[k]||''));
   $('dsMonth').textContent=ROWS.find(r=>r[0]==='Showing')[1];
@@ -868,15 +985,24 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
     [...$('dsTiles').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
     $('dsHead').textContent=head[k]+' by Sub-Division Office';
     if(!has(k)){$('dsBars').replaceChildren(el('p','ds-none','Figures not entered yet in the Google Sheet.'));return;}
-    const s=[...off].sort((a,b)=>num(b[k])-num(a[k])), max=num(s[0][k])||1;
-    $('dsBars').replaceChildren(...s.map(r=>{const d=el('div','ds-row'),t=el('div'),b=el('div','ds-bar');b.style.width=num(r[k])/max*100+'%';t.append(b);d.append(el('span','',r[0]),t,el('span','',r[k]));return d;}));
+    const s=[...off].sort((a,b)=>num(b[k])-num(a[k])), max=num(s[0][k])||1, box=$('dsBars');
+    let race=box.querySelector('.race');
+    if(!race){race=el('div','race');off.forEach(r=>{const d=el('div','rr '),t=el('div','tk');d.dataset.o=r[0];t.append(el('div','ds-bar'));d.append(el('span','',r[0]),t,el('span','v'));race.append(d);});}
+    race.style.height=off.length*36+'px';race.dataset.k=kind[k];box.replaceChildren(race);
+    const go=()=>s.forEach((r,i)=>{const d=[...race.children].find(x=>x.dataset.o===r[0]);d.style.transform='translateY('+i*36+'px)';d.querySelector('.ds-bar').style.transform='scaleX('+num(r[k])/max+')';count(d.lastChild,r[k]);});
+    still?go():requestAnimationFrame(()=>requestAnimationFrame(go));
     if(k===3||k===9||k===10){const m=el('button','ds-more','See names below ↓');m.type='button';m.onclick=()=>{if(k!==3)setCat('ALL');$(k===3?'dht':'dfeed').scrollIntoView();};$('dsBars').append(m);}
   }
   for(const k of Object.keys(icons).map(Number)){if(!head[k])continue;const b=el('button');b.type='button';b.dataset.k=k;
-    b.append(el('small','',icons[k]+' '+head[k]),has(k)?el('b','',/\d/.test(total[k])?total[k]:'Office-wise'):el('b','none','Not entered'));
+    b.className=kind[k];const big0=el('b',has(k)?'':'none',has(k)?(/\d/.test(total[k])?total[k]:'Office-wise'):'Not entered');big0.dataset.t=big0.textContent;
+    b.append(el('small','',head[k]),big0);
+    if(has(k)){const sp=el('div','sp'),mx=Math.max(...off.map(r=>num(r[k])));sp.setAttribute('aria-hidden','true');off.forEach(r=>{const q=el('span');q.style.height=(num(r[k])?Math.max(6,num(r[k])/mx*100):0)+'%';sp.append(q);});b.append(sp);}
     if(ASON[k]&&has(k))b.append(el('i','','As on '+ASON[k]));
     if(/[▲▼]/.test(chg[k]||''))b.append(el('i','',chg[k]+' from last month'));b.onclick=()=>{pick(k);if(k===3)$('dht').scrollIntoView();};$('dsTiles').append(b);}
   pick(2);
+  $('hMon').textContent='· '+ROWS.find(r=>r[0]==='Showing')[1];
+  [[9,'Substations'],[10,'Feeders'],[6,'Transformers'],[2,'LT consumers']].forEach(([k,n])=>{const d=el('div'),b=el('dd','',total[k]);b.dataset.t=total[k];d.append(b,el('dt','',n));$('flow').append(d);});
+  function play(){document.querySelectorAll('#flow dd,#dsTiles b').forEach(e=>count(e,e.dataset.t));}
   [head,...off,total].forEach((r,i)=>{const t=el('tr');head.forEach((_,c)=>t.append(el(i?'td':'th','',r[c])));$('dsTable').append(t);});
   // [office, substation, id, feeder, category, T&D code, HT km, LT km, LT cons, HT cons, TC], same columns as the Feeders tab
   const FEED=[["Bodeli", "BODELI", 2722, "BODELI-[T]", "JGY", 36702, 2.78, 14.38, 4559, 0, 42], ["Bodeli", "BODELI", 2725, "CHACHAK", "ADOM", 36705, 45.24, 45.16, 576, 0, 194], ["Bodeli", "BODELI", 2727, "DHOKALIA", "JGY", 36707, 10.29, 21.34, 3247, 1, 76], ["Bodeli", "BODELI", 2724, "KHANDIVAV", "ADOM", 36704, 96.95, 68.89, 838, 0, 394], ["Bodeli", "BODELI", 2721, "N-AMADRA", "ADOM", 36701, 92.59, 35.34, 725, 0, 343], ["Bodeli", "BODELI", 2729, "RAJKHERVA", "JGY", 36711, 10.85, 27.85, 3687, 0, 75], ["Bodeli", "BODELI", 25821, "SEVASADAN", "JGY", 36712, 7.04, 14.55, 2678, 1, 45], ["Bodeli", "BODELI", 2728, "SURYA", "JGY", 36709, 17.4, 30.05, 2441, 0, 29], ["Bodeli", "BODELI", 2726, "TANDALJA", "JGY", 36706, 69.51, 74.59, 4932, 2, 164], ["Bodeli", "BODELI", 2730, "BODELI SS COLONY", "SST", 36799, 0.0, 0.17, 3, 0, 1], ["Bodeli", "LADHOD", 21955, "MODASAR", "JGY", 307801, 13.81, 7.26, 513, 5, 40], ["Bodeli", "LADHOD", 22869, "VADATALAV", "ADOM", 307806, 10.26, 1.65, 60, 0, 26], ["Bodeli", "LADHOD", 22021, "VANIYADARI WW", "HTEX", 307802, 2.39, 0.0, 0, 1, 0], ["Bodeli", "SURYA", 2872, "GAJIPURA", "JGY", 302003, 45.76, 48.84, 2905, 0, 59], ["Bodeli", "SURYA", 2719, "JOJVA", "ADOM", 302002, 91.44, 26.96, 446, 0, 275], ["Bodeli", "SURYA", 2718, "PITHA", "JGY", 302001, 60.34, 46.47, 3642, 1, 112], ["Bodeli", "SURYA", 2873, "SAGVA", "ADOM", 302004, 100.68, 25.27, 410, 0, 296], ["Bodeli", "SURYA", 2720, "SURYA SST", "SST", 302099, 0.0, 0.0, 3, 0, 1], ["Chhotaudepur-2", "JODAVANT", 17232, "BANDALA", "JGY", 305003, 71.37, 135.5, 2087, 0, 128], ["Chhotaudepur-2", "JODAVANT", 16675, "FERKUVA", "ADOM", 305002, 46.99, 10.56, 340, 0, 171], ["Chhotaudepur-2", "JODAVANT", 16674, "KANAS", "JGY", 305001, 24.06, 49.19, 846, 0, 49], ["Chhotaudepur-2", "JODAVANT", 24401, "ROZVA", "ADOM", 305004, 65.29, 9.93, 252, 0, 215], ["Chhotaudepur-2", "JODAVANT", 16676, "JODAVANT SST", "SST", 305099, 0.0, 0.0, 4, 0, 1], ["Chhotaudepur-2", "KUNDAL", 23434, "DHOLI SAMEL", "JGY", 308401, 27.62, 75.37, 1273, 0, 55], ["Chhotaudepur-2", "KUNDAL", 23435, "LUNAJA", "ADOM", 308402, 51.07, 29.54, 379, 0, 182], ["Chhotaudepur-2", "LEHVANT(11)", 2736, "BHORDA", "JGY", 300502, 49.58, 114.33, 2444, 0, 99], ["Chhotaudepur-2", "LEHVANT(11)", 2738, "BODGAM", "ADOM", 300504, 120.92, 36.83, 807, 0, 432], ["Chhotaudepur-2", "LEHVANT(11)", 20460, "LEHWANT", "JGY", 300505, 22.91, 42.53, 816, 0, 37], ["Chhotaudepur-2", "LEHVANT(11)", 2735, "NANA RAMPURA", "JGY", 300501, 47.5, 94.65, 1771, 0, 71], ["Chhotaudepur-2", "LEHVANT(11)", 2737, "RAJUWANT", "ADOM", 300503, 176.43, 56.64, 963, 0, 576], ["Chhotaudepur-2", "LEHVANT(11)", 2739, "LEHVANT SST", "SST", 300599, 0.0, 0.0, 0, 0, 1], ["Chhotaudepur-2", "VANAR", 24559, "ANTROLI", "ADOM", 131304, 75.78, 20.97, 302, 0, 227], ["Chhotaudepur-2", "VANAR", 2731, "GH0GHADEV", "JGY", 131301, 53.19, 118.81, 2127, 0, 81], ["Chhotaudepur-2", "VANAR", 2732, "JAMLA", "ADOM", 131302, 46.6, 7.93, 258, 0, 145], ["Chhotaudepur-2", "VANAR", 2734, "VANAR SST COL", "SST", 131399, 0.0, 0.0, 7, 0, 1], ["Chhotaudepur-2", "VASEDI", 2743, "AMBALA", "JGY", 85805, 34.33, 46.92, 1258, 0, 58], ["Chhotaudepur-2", "VASEDI", 2836, "CHORWANA", "JGY", 85807, 47.25, 113.12, 2421, 2, 72], ["Chhotaudepur-2", "VASEDI", 2834, "ODE", "ADOM", 85804, 128.2, 56.52, 874, 0, 474], ["Chhotaudepur-2", "VASEDI", 2744, "SURKHEDA", "ADOM", 85809, 82.1, 21.28, 354, 0, 230], ["Chhotaudepur-2", "ZOZ", 2828, "ALSIPUR", "JGY", 302301, 24.86, 90.45, 2235, 1, 52], ["Chhotaudepur-2", "ZOZ", 2832, "DOLARIYA", "JGY", 302305, 77.16, 214.09, 3607, 0, 144], ["Chhotaudepur-2", "ZOZ", 18139, "KEVDI", "HTEX", 302306, 11.75, 0.0, 0, 1, 0], ["Chhotaudepur-2", "ZOZ", 2829, "KUNDAL", "ADOM", 302302, 70.88, 53.74, 596, 0, 282], ["Chhotaudepur-2", "ZOZ", 20817, "VADHVAN", "ADOM", 302307, 105.46, 59.28, 725, 0, 368], ["Chhotaudepur-2", "ZOZ", 2833, "ZOZ SST", "SST", 302399, 0.01, 0.0, 5, 0, 1], ["Chhota Udepur", "SIMALFADIYA", 19977, "CHOKDI", "ADOM", 306405, 60.08, 35.95, 486, 0, 245], ["Chhota Udepur", "SIMALFADIYA", 19827, "GABADIYA", "JGY", 306403, 27.76, 52.78, 1448, 2, 39], ["Chhota Udepur", "SIMALFADIYA", 19825, "MALDHI", "JGY", 306401, 31.57, 62.02, 2024, 0, 44], ["Chhota Udepur", "SIMALFADIYA", 19828, "NALEJ", "ADOM", 306404, 43.89, 19.15, 243, 0, 142], ["Chhota Udepur", "SIMALFADIYA", 19826, "RAYSINGPURA", "ADOM", 306402, 79.56, 55.91, 786, 0, 363], ["Chhota Udepur", "SIMALFADIYA", 19829, "SIMALFADIYA SST", "SST", 306499, 0.01, 0.0, 0, 0, 1], ["Chhota Udepur", "VANAR", 2733, "VASEDI", "JGY", 131303, 10.5, 18.06, 450, 2, 51], ["Chhota Udepur", "VASEDI", 2835, "ACHHALA", "JGY", 85806, 50.97, 121.02, 3923, 0, 95], ["Chhota Udepur", "VASEDI", 2837, "HARWANT", "ADOM", 85808, 39.03, 27.27, 385, 0, 147], ["Chhota Udepur", "VASEDI", 2740, "KHUNTALIYA", "URBAN", 85801, 8.17, 20.29, 1906, 4, 76], ["Chhota Udepur", "VASEDI", 2741, "PALACE ROAD", "URBAN", 85802, 17.21, 48.86, 7280, 0, 145], ["Chhota Udepur", "VASEDI", 2838, "PUNIYAWAT", "ADOM", 85811, 112.02, 79.95, 946, 0, 461], ["Chhota Udepur", "VASEDI", 2742, "RLY.STATION", "URBAN", 85803, 7.74, 18.44, 2763, 1, 69], ["Chhota Udepur", "VASEDI", 2745, "RUNWAD", "URBAN", 85810, 9.15, 6.59, 221, 1, 36], ["Chhota Udepur", "VASEDI", 2746, "VASEDI SS COLONEY", "SST", 85899, 0.0, 0.0, 1, 0, 1], ["Kawant", "BHEKADIYA", 2756, "AATHADUNGARI", "ADOM", 303304, 42.75, 18.16, 321, 0, 203], ["Kawant", "BHEKADIYA", 2755, "BHEKADIYA JGY", "JGY", 303303, 25.31, 38.25, 1814, 0, 67], ["Kawant", "BHEKADIYA", 2754, "KHARAMDA", "ADOM", 303302, 48.19, 17.31, 344, 0, 237], ["Kawant", "BHEKADIYA", 25614, "MOTAVANTA", "ADOM", 303307, 28.09, 10.01, 160, 0, 128], ["Kawant", "BHEKADIYA", 25703, "NALVANT", "JGY", 303308, 15.4, 26.21, 973, 0, 37], ["Kawant", "BHEKADIYA", 25417, "USELA", "ADOM", 303306, 44.0, 14.49, 306, 0, 213], ["Kawant", "BHEKADIYA", 2758, "BHEKADIYS SST", "SST", 303399, 0.01, 0.0, 4, 0, 1], ["Kawant", "KAWANT", 2767, "CHAPARIA", "ADOM", 36312, 114.48, 40.71, 807, 0, 562], ["Kawant", "KAWANT", 2771, "HAFESHWAR", "HTEX", 36317, 24.81, 0.0, 0, 4, 0], ["Kawant", "KAWANT", 2762, "HERAN", "JGY", 36305, 30.76, 55.69, 2272, 0, 64], ["Kawant", "KAWANT", 2759, "KADIPANI-1&2", "HTEX", 36301, 14.07, 0.0, 0, 3, 1], ["Kawant", "KAWANT", 16700, "MANKA", "JGY", 36318, 66.14, 136.93, 2906, 0, 125], ["Kawant", "KAWANT", 2764, "MOTI CHIKHLI", "JGY", 36309, 31.26, 75.69, 1553, 0, 66], ["Kawant", "KAWANT", 2761, "PALASADA", "JGY", 36304, 35.18, 57.54, 1580, 0, 85], ["Kawant", "KAWANT", 2769, "SAIDIVASAN", "ADOM", 36314, 143.82, 9.62, 674, 0, 454], ["Kawant", "RENDEE", 17225, "CHICHABA", "ADOM", 305105, 79.26, 24.46, 428, 0, 309], ["Kawant", "RENDEE", 25613, "KUTBI", "JGY", 305109, 87.51, 128.72, 1769, 0, 135], ["Kawant", "RENDEE", 19233, "MAHUDABARI", "HTEX", 305106, 12.73, 0.0, 0, 1, 0], ["Kawant", "RENDEE", 19235, "NANAVATA", "ADOM", 305104, 34.82, 9.99, 232, 0, 152], ["Kawant", "RENDEE", 19234, "NARMADA", "HTEX", 305107, 18.05, 0.0, 0, 1, 1], ["Kawant", "RENDEE", 25419, "RENDHA", "ADOM", 305108, 80.4, 16.28, 441, 0, 353], ["Kawant", "RENDEE", 17227, "SINGALDA", "JGY", 305101, 26.63, 52.99, 952, 0, 56], ["Kawant", "RENDEE", 19232, "UMATHI", "ADOM", 305102, 25.39, 9.41, 173, 0, 119], ["Kawant", "RENDEE", 17226, "VAJEPUR", "ADOM", 305103, 93.35, 17.78, 442, 0, 324], ["Kawant", "RENDEE", 17228, "RENDEE SST", "SST", 305199, 0.0, 0.0, 5, 0, 1], ["Kawant-2", "BAIDIYA", 22016, "AMSHOTA", "ADOM", 307503, 31.4, 8.91, 226, 0, 135], ["Kawant-2", "BAIDIYA", 21603, "BAIDIYA", "JGY", 307501, 25.4, 51.17, 1583, 0, 47], ["Kawant-2", "BAIDIYA", 22017, "BHUMASWADA", "ADOM", 307504, 46.98, 7.71, 318, 0, 196], ["Kawant-2", "BAIDIYA", 21604, "KELDHARA", "ADOM", 307502, 41.05, 12.98, 277, 0, 180], ["Kawant-2", "BAIDIYA", 22018, "SAMALVANT", "JGY", 307505, 25.55, 43.53, 1239, 0, 42], ["Kawant-2", "BAIDIYA", 21605, "BAIDIYA SST", "SST", 307599, 0.0, 0.0, 0, 0, 1], ["Kawant-2", "BHEKADIYA", 2757, "KHERKA", "ADOM", 303305, 100.93, 33.51, 714, 0, 495], ["Kawant-2", "BHEKADIYA", 2753, "SINGALKUVA", "JGY", 303301, 25.17, 36.54, 1842, 0, 41], ["Kawant-2", "KAWANT", 2765, "DUNGARGAM", "JGY", 36310, 25.86, 44.28, 2096, 0, 47], ["Kawant-2", "KAWANT", 2766, "JAMBLI", "ADOM", 36311, 73.46, 25.52, 487, 0, 345], ["Kawant-2", "KAWANT", 2768, "KAWANT JGY", "JGY", 36313, 9.68, 23.39, 4275, 0, 81], ["Kawant-2", "KAWANT", 2770, "NAVALJA", "ADOM", 36316, 51.48, 19.45, 302, 0, 218], ["Kawant-2", "KAWANT", 2760, "PANWAD", "ADOM", 36303, 62.23, 24.75, 419, 0, 261], ["Kawant-2", "KAWANT", 2763, "RANGPUR", "JGY", 36308, 21.13, 29.56, 1375, 0, 41], ["Kawant-2", "KAWANT", 2772, "KAWANT SS COLONEY", "SST", 36399, 0.0, 0.25, 14, 0, 1], ["Kawant-2", "PANVAD(11)", 2747, "CHIMALI", "JGY", 108101, 20.25, 55.57, 1527, 0, 38], ["Kawant-2", "PANVAD(11)", 17530, "DHANPUR", "ADOM", 108106, 61.77, 19.03, 334, 0, 245], ["Kawant-2", "PANVAD(11)", 25418, "GOONGALIYA", "ADOM", 108108, 59.28, 11.33, 314, 0, 257], ["Kawant-2", "PANVAD(11)", 24249, "KANALVA", "JGY", 108107, 45.11, 67.16, 2030, 0, 95], ["Kawant-2", "PANVAD(11)", 26676, "MAHADEV", "JGY", 108109, 0.0, 0.0, 0, 0, 0], ["Kawant-2", "PANVAD(11)", 2749, "MANAVAT", "ADOM", 108103, 73.16, 16.79, 434, 0, 326], ["Kawant-2", "PANVAD(11)", 2750, "MOTAGODA", "ADOM", 108104, 88.82, 31.61, 607, 0, 398], ["Kawant-2", "PANVAD(11)", 2751, "RODADHA", "ADOM", 108105, 77.27, 14.65, 367, 0, 296], ["Kawant-2", "PANVAD(11)", 2748, "RUMADIYA", "JGY", 108102, 35.83, 61.24, 3759, 0, 90], ["Kawant-2", "PANVAD(11)", 2752, "PANVAD SS COLO", "SST", 108199, 0.01, 0.0, 6, 0, 1], ["Naswadi", "66 KV Goyavant", 24554, "BAROLI", "JGY", 308804, 7.18, 5.37, 349, 0, 8], ["Naswadi", "66 KV Goyavant", 24557, "JAMBUGHODA", "ADOM", 308803, 30.34, 4.78, 153, 0, 126], ["Naswadi", "66 KV Goyavant", 24553, "JASKI", "JGY", 308801, 33.61, 54.29, 2817, 1, 53], ["Naswadi", "66 KV Goyavant", 24556, "KHOKHARA", "ADOM", 308802, 51.18, 11.91, 301, 0, 216], ["Naswadi", "66 KV Goyavant", 24558, "VADESHIYA", "ADOM", 308805, 54.13, 19.94, 358, 0, 242], ["Naswadi", "66 KV Goyavant", 24555, "GOYAWANT SST", "SST", 308899, 0.0, 0.03, 3, 0, 1], ["Naswadi", "AMADALA", 2773, "JASKI", "JGY", 131210, 0.0, 0.0, 0, 0, 0], ["Naswadi", "NASWADI", 2795, "AMROLI(MGVCL)", "JGY", 36907, 34.61, 41.44, 2784, 1, 42], ["Naswadi", "NASWADI", 2796, "CHALAMLI", "ADOM", 36908, 47.17, 20.21, 267, 0, 185], ["Naswadi", "NASWADI", 2790, "KALEDIA", "ADOM", 36902, 148.3, 37.47, 660, 0, 477], ["Naswadi", "NASWADI", 2797, "KANDWA", "JGY", 36909, 35.7, 36.24, 2977, 2, 53], ["Naswadi", "NASWADI", 2792, "NASWADI", "JGY", 36904, 16.55, 27.25, 4324, 4, 81], ["Naswadi", "NASWADI", 2789, "PALASANI", "ADOM", 36901, 71.44, 24.6, 417, 0, 291], ["Naswadi", "NASWADI", 23070, "PIPLAJ", "ADOM", 36906, 73.85, 22.98, 390, 0, 245], ["Naswadi", "NASWADI", 2798, "RAYPUR", "ADOM", 36910, 69.55, 22.58, 384, 0, 269], ["Naswadi", "NASWADI", 2791, "SHIRA", "JGY", 36903, 61.0, 60.2, 3863, 0, 81], ["Naswadi", "NASWADI", 2793, "TANKHALA(MGVCL)", "ADOM", 36905, 73.07, 21.79, 359, 0, 262], ["Naswadi", "NASWADI", 2799, "NASWADI SS COLONEY", "SST", 36999, 0.01, 0.34, 0, 0, 1], ["Naswadi", "RATANPUR", 2780, "GUTIYA AMBA", "JGY", 304102, 104.87, 196.41, 2744, 0, 191], ["Naswadi", "RATANPUR", 2779, "KAPRALI", "JGY", 304101, 37.0, 62.45, 1868, 0, 60], ["Naswadi", "RATANPUR", 23968, "KUPPA WW", "HTEX", 304106, 19.18, 0.0, 1, 3, 1], ["Naswadi", "RATANPUR", 2781, "LAVAKUI", "ADOM", 304103, 108.67, 9.45, 334, 0, 284], ["Naswadi", "RATANPUR", 22469, "NANI ZARI", "ADOM", 304105, 63.71, 16.15, 385, 0, 284], ["Naswadi", "RATANPUR", 26327, "SANKAL", "JGY", 304107, 0.0, 0.0, 0, 0, 0], ["Naswadi", "RATANPUR", 2782, "VASVANI", "ADOM", 304104, 23.92, 1.51, 62, 0, 59], ["Naswadi", "RATANPUR", 2783, "RATANPUR SST", "SST", 304199, 0.0, 0.0, 4, 0, 1], ["Naswadi", "SENGPUR", 2777, "KANDHA", "ADOM", 303204, 79.93, 15.11, 435, 0, 344], ["Naswadi", "SENGPUR", 2774, "PATADIYA JGY", "JGY", 303201, 17.17, 24.47, 737, 0, 35], ["Naswadi", "SENGPUR", 2776, "SENGPUR", "JGY", 303203, 29.45, 32.37, 1547, 0, 43], ["Naswadi", "SENGPUR", 23597, "SIMALKHEDU", "ADOM", 303205, 25.57, 3.32, 113, 0, 95], ["Naswadi", "SENGPUR", 2775, "VANKLA", "ADOM", 303202, 64.92, 18.52, 400, 0, 304], ["Naswadi", "SENGPUR", 2778, "SENGPUR SST", "SST", 303299, 0.0, 0.0, 4, 0, 1], ["Naswadi", "SOIKUVA", 23216, "CHAMETHA", "ADOM", 304607, 48.27, 3.18, 109, 0, 99], ["Naswadi", "SOIKUVA", 17234, "LINDA", "JGY", 304606, 30.8, 33.56, 2002, 3, 31], ["Naswadi", "VAGHACH", 2786, "BHAKHA", "ADOM", 304203, 76.43, 19.88, 447, 0, 337], ["Naswadi", "VAGHACH", 22468, "BORIYAD", "ADOM", 304205, 39.88, 14.56, 251, 0, 168], ["Naswadi", "VAGHACH", 2784, "CHORMAL", "JGY", 304201, 15.24, 15.9, 1551, 1, 35], ["Naswadi", "VAGHACH", 2787, "SODHALIYA", "ADOM", 304204, 40.48, 12.95, 239, 0, 178], ["Naswadi", "VAGHACH", 2785, "VAGHACH", "JGY", 304202, 19.64, 19.5, 1477, 0, 29], ["Naswadi", "VAGHACH", 2788, "VAGHACH SST", "SST", 304299, 0.0, 0.01, 6, 0, 1], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 16718, "AMBAZATI", "ADOM", 300706, 43.07, 11.05, 223, 0, 150], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2807, "BHENSAVAHI", "JGY", 300702, 50.75, 85.41, 4194, 0, 86], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 23071, "CHHOTANAGAR", "ADOM", 300707, 67.01, 28.99, 461, 0, 273], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2806, "PANIBAR", "JGY", 300701, 28.24, 44.46, 1818, 0, 49], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2808, "SAJVA", "ADOM", 300703, 65.22, 31.9, 644, 0, 292], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2809, "SAKHANDRA", "ADOM", 300704, 64.02, 30.82, 518, 0, 280], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2810, "VAVDI AG", "ADOM", 300705, 130.28, 71.06, 1063, 0, 558], ["Pavi Jetpur", "DEVMORI (RANGLI CHOWKDI)", 2811, "DEVMORI SST", "SST", 300799, 0.0, 0.02, 5, 0, 1], ["Pavi Jetpur", "PATIYA", 19228, "GADODH", "ADOM", 305502, 24.25, 14.12, 195, 0, 119], ["Pavi Jetpur", "PATIYA", 19231, "KUKNA", "ADOM", 305505, 32.46, 31.18, 398, 0, 137], ["Pavi Jetpur", "PATIYA", 19229, "MOTIPURA", "ADOM", 305503, 29.26, 15.08, 195, 0, 116], ["Pavi Jetpur", "PATIYA", 19230, "NANI BUMDI", "ADOM", 305504, 18.54, 10.13, 173, 0, 95], ["Pavi Jetpur", "PATIYA", 19227, "PATIYA", "JGY", 305501, 20.17, 38.79, 1583, 0, 28], ["Pavi Jetpur", "PATIYA", 1670, "PATIYA SST", "SST", 305599, 0.0, 0.0, 5, 0, 1], ["Pavi Jetpur", "PAVI JETPUR", 2804, "MESRA AG", "ADOM", 27009, 114.54, 74.87, 1115, 0, 504], ["Pavi Jetpur", "PAVI JETPUR", 2800, "PAVIJETPUR", "JGY", 27001, 12.42, 25.01, 3417, 3, 51], ["Pavi Jetpur", "PAVI JETPUR", 2803, "PRATAP NAGAR (R)", "JGY", 27007, 27.78, 43.85, 2494, 0, 50], ["Pavi Jetpur", "PAVI JETPUR", 2801, "RATANPUR", "JGY", 27003, 27.88, 53.15, 2633, 0, 57], ["Pavi Jetpur", "PAVI JETPUR", 2802, "SITHOL", "ADOM", 27005, 68.63, 47.76, 696, 0, 299], ["Pavi Jetpur", "PAVI JETPUR", 2805, "PAVIJETPUR SS COLONEY", "SST", 27099, 0.0, 0.12, 13, 0, 1], ["Pavi Jetpur", "SAJWA", 21387, "BHINDOL", "JGY", 307001, 44.88, 74.18, 3179, 0, 59], ["Pavi Jetpur", "SAJWA", 22020, "NANI AMROL", "ADOM", 307004, 115.13, 40.62, 675, 0, 457], ["Pavi Jetpur", "SAJWA", 22019, "RAJPUR", "ADOM", 307003, 18.51, 8.87, 107, 0, 67], ["Pavi Jetpur", "SAJWA", 21388, "THAMBHALA", "ADOM", 307002, 39.71, 22.43, 270, 0, 172], ["Pavi Jetpur", "SAJWA", 21438, "SAJVA SST", "SST", 307099, 0.0, 0.01, 4, 0, 1], ["Pavi Jetpur", "UCHAPAN", 2816, "LIMBANI", "JGY", 302105, 27.08, 74.26, 2266, 0, 47], ["Pavi Jetpur", "UCHAPAN", 2815, "MOTAVAJPUR", "ADOM", 302104, 90.94, 43.92, 590, 0, 346], ["Pavi Jetpur", "UCHAPAN", 2814, "NARVANIYA", "ADOM", 302103, 54.02, 34.51, 493, 0, 221], ["Pavi Jetpur", "UCHAPAN", 2812, "THALKI", "JGY", 302101, 28.25, 92.26, 3693, 0, 60], ["Pavi Jetpur", "UCHAPAN", 2813, "VAGHVA", "ADOM", 302102, 60.89, 37.5, 523, 0, 254], ["Pavi Jetpur", "UCHAPAN", 2817, "UCHAPAN SST", "SST", 302199, 0.01, 0.0, 3, 0, 1], ["Tejgadh", "KUNDAL", 23436, "KUNDAL SST", "SST", 308499, 0.0, 0.0, 3, 0, 1], ["Tejgadh", "PAVI JETPUR", 2818, "GHUTIYA AG", "ADOM", 27002, 111.42, 53.54, 733, 0, 333], ["Tejgadh", "PAVI JETPUR", 2821, "MOTIBEJ JGY", "JGY", 27008, 41.99, 104.57, 3113, 0, 78], ["Tejgadh", "PAVI JETPUR", 4928, "PALSANDA", "ADOM", 27010, 90.33, 60.11, 852, 0, 399], ["Tejgadh", "PAVI JETPUR", 2819, "SUKHI", "JGY", 27004, 28.66, 46.49, 1262, 4, 38], ["Tejgadh", "PAVI JETPUR", 2820, "TEJGADH", "JGY", 27006, 35.07, 87.95, 4005, 0, 79], ["Tejgadh", "PAVI JETPUR", 26677, "VAV", "ADOM", 27011, 27.06, 14.63, 219, 0, 101], ["Tejgadh", "VADOTH", 24844, "BHABHAR", "JGY", 300607, 41.42, 124.33, 2548, 0, 85], ["Tejgadh", "VADOTH", 2824, "BHIKHAPURA(VADOTH)", "JGY", 300603, 59.92, 245.52, 4774, 1, 125], ["Tejgadh", "VADOTH", 4717, "CHULI", "ADOM", 300606, 67.91, 35.11, 554, 0, 286], ["Tejgadh", "VADOTH", 2823, "JAMBA", "JGY", 300602, 31.68, 91.85, 2121, 0, 66], ["Tejgadh", "VADOTH", 2826, "KADWAL(VADOTH)", "ADOM", 300605, 70.54, 39.16, 615, 0, 278], ["Tejgadh", "VADOTH", 2825, "VASANTGADH", "ADOM", 300604, 87.8, 44.13, 727, 0, 344], ["Tejgadh", "VADOTH", 2827, "VADOTH SS COLONY", "SST", 300699, 0.02, 0.0, 6, 0, 1], ["Tejgadh", "ZOZ", 2830, "BHILPUR", "JGY", 302303, 29.61, 88.06, 1607, 0, 58], ["Tejgadh", "ZOZ", 2831, "SILOJ", "ADOM", 302304, 81.09, 57.67, 720, 0, 358]], HOME={"BODELI": "Bodeli", "LADHOD": "Bodeli", "SURYA": "Bodeli", "JODAVANT": "Chhotaudepur-2", "LEHVANT(11)": "Chhotaudepur-2", "VANAR": "Chhotaudepur-2", "ZOZ": "Chhotaudepur-2", "SIMALFADIYA": "Chhota Udepur", "VASEDI": "Chhota Udepur", "BHEKADIYA": "Kawant", "RENDEE": "Kawant", "BAIDIYA": "Kawant-2", "KAWANT": "Kawant-2", "PANVAD(11)": "Kawant-2", "66 KV Goyavant": "Naswadi", "AMADALA": "Naswadi", "NASWADI": "Naswadi", "RATANPUR": "Naswadi", "SENGPUR": "Naswadi", "SOIKUVA": "Naswadi", "VAGHACH": "Naswadi", "DEVMORI (RANGLI CHOWKDI)": "Pavi Jetpur", "PATIYA": "Pavi Jetpur", "PAVI JETPUR": "Pavi Jetpur", "SAJWA": "Pavi Jetpur", "UCHAPAN": "Pavi Jetpur", "KUNDAL": "Tejgadh", "VADOTH": "Tejgadh"};
@@ -953,11 +1079,13 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
     const c=$('woCon').value,o=$('woOff').value,t=$('woQ').value.trim().toLowerCase();
     const y=$('woType').value, all=WO.filter(r=>(!c||r[1]===c)&&(!o||r[3].includes(o)||r[3][0]==='All offices')&&(!t||[r[1],r[2],r[4],r[6],r[10]].join(' ').toLowerCase().includes(t))), base=all.filter(r=>!y||r[11]===y);
     [...$('woTypes').children].forEach(b=>{const k=b.dataset.t,l=all.filter(r=>r[11]===k);b.setAttribute('aria-pressed',k===y);
-      b.replaceChildren(el('small','',k),el('b','',String(l.length)),el('i','','Order '+lakh(tot(l,8))),el('i','','Billed '+lakh(tot(l,9))));});
+      b.replaceChildren(el('small','',k),el('b','',String(l.length)),el('i','','Order '+lakh(tot(l,8))),el('i','','Billed '+lakh(tot(l,9))));const t=el('div','pb'),f=el('div');t.append(f);f.style.transform='scaleX('+Math.min(1,tot(l,9)/(tot(l,8)||1))+')';b.append(t);});
     [...$('woTiles').children].forEach(b=>{const k=b.dataset.s,l=base.filter(r=>k==='ALL'||wst(r)===k);b.setAttribute('aria-pressed',k===ws);
       b.replaceChildren(el('small','',WS[k]),el('b','',String(l.length)),el('i','','Order '+lakh(tot(l,8))),...(k==='ALL'||k==='BILL'?[el('i','','Billed '+lakh(tot(l,9)))]:[]));});
     const rows=base.filter(r=>ws==='ALL'||wst(r)===ws),g=new Map(),open=new Set([...$('woList').querySelectorAll('.fd[open]')].map(d=>d.dataset.s));
     rows.forEach(r=>{if(!g.has(r[1]))g.set(r[1],[]);g.get(r[1]).push(r);});
+    const ov=tot(rows,8),bv=tot(rows,9),pc=ov?bv/ov*100:0;$('woArc').style.strokeDashoffset=100-Math.min(100,pc);$('woPc').textContent=pc.toFixed(1)+'%';
+    $('woSum').replaceChildren(...[['Order value',ov],['Billed',bv],['Balance',ov-bv]].map(([n,v])=>{const d=el('div');d.append(el('dt','',n),el('dd','',lakh(v)));return d;}));
     $('woCount').textContent=cnt(g.size,'contractor')+', '+cnt(rows.length,'order');
     const list=[...g].sort((a,b)=>tot(b[1],8)-tot(a[1],8)).map(([n,l])=>{
       const d=el('details','fd'),s=el('summary'),x=el('span'),u=el('div','fc');d.dataset.s=n;d.open=!!(c||t)||open.has(n);
@@ -974,9 +1102,13 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
   const TAB={'#statistics':['tabStat',''],'#schemes':['tabSch','sch'],'#workorders':['tabWo','wo']};
   function view(){const t=TAB[location.hash];document.body.classList.toggle('stats',!!t);
     for(const k in TAB){const[a,c]=TAB[k],on=t===TAB[k];if(c)document.body.classList.toggle(c,on);if(on)$(a).setAttribute('aria-current','page');else $(a).removeAttribute('aria-current');}
-    document.title=t?'Bodeli Division Statistics':title;scrollTo(0,0);}
+    document.title=t?'Bodeli Division Statistics':title;scrollTo(0,0);
+    if(t&&!t[1])play();}
   addEventListener('hashchange',view);view();
   
+  if($('pv')){const ds=[...$('pv').querySelectorAll('[data-d]')];ds.forEach(b=>b.onclick=()=>{document.body.classList.toggle('night',!!b.dataset.d);ds.forEach(x=>x.setAttribute('aria-pressed',x===b));again();});
+    const again=()=>{const v=$('statsView');v.style.display='none';void v.offsetWidth;v.style.display='';if(location.hash==='#statistics'){play();$('dsBars').querySelector('.race')?.remove();pick(+document.querySelector('#dsTiles [aria-pressed=true]').dataset.k);}scrollTo(0,0);};
+    $('replay').onclick=again;}
 }
 </script>
 </body>
