@@ -263,10 +263,10 @@
   @media(min-width:640px){.wo-t.k3{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
   /* ===== animated dashboard design: 1 Sunrise, 2 Night grid (body.night) ===== */
-  body.stats{--bg:#fff;--card:#fff;--text:#16203a;--muted:#55607a;--border:#dfe4ee;--pe:#d9570b;--nw:#1f5fd6;--mo:#c2255c;--ac:#1f5fd6;--on:#fff;--soft:#f3f5fa;
+  body.stats{--bg:#fff;--card:#fff;--text:#16203a;--muted:#55607a;--border:#dfe4ee;--pe:#0d8577;--tpe:#e0f3f0;--tnw:#e6eefc;--tmo:#fbe7ee;--nw:#1f5fd6;--mo:#c2255c;--ac:#1f5fd6;--on:#fff;--soft:#f3f5fa;
     --s1:#243b8f;--s2:#e8705a;--s3:#ffc36b;--hill1:#a7506e;--hill2:#5b3568;--gnd:#2a1f4d;--dark:#1d1740;--disc:#fff0b8;--halo:rgba(255,232,160,.35);--win:#ffd75e;--wire:#2b2154;--pulse:#fff3b0;
     background:var(--bg);color-scheme:light;font-family:"Anek Latin","Poppins","Segoe UI",sans-serif;font-size:16px}
-  body.stats.night{--bg:#0c1430;--card:#15204a;--text:#eef2ff;--muted:#a9b4d6;--border:#2a3768;--pe:#e0701f;--nw:#3f86ee;--mo:#dd4f83;--ac:#3f86ee;--on:#fff;--soft:#111a3d;
+  body.stats.night{--bg:#0c1430;--card:#15204a;--text:#eef2ff;--muted:#a9b4d6;--border:#2a3768;--pe:#17a394;--tpe:#123a4b;--tnw:#172c66;--tmo:#3a2350;--nw:#3f86ee;--mo:#dd4f83;--ac:#3f86ee;--on:#fff;--soft:#111a3d;
     --s1:#070c22;--s2:#14225c;--s3:#2b4394;--hill1:#16245a;--hill2:#101a45;--gnd:#0a1130;--dark:#4a62b8;--disc:#f2f4ff;--halo:rgba(200,214,255,.14);--win:#ffd75e;--wire:#5e78d1;--pulse:#9be8ff;color-scheme:dark}
   body.stats :is(button,input,select){font-family:inherit}
   .pv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
@@ -294,7 +294,6 @@
   @keyframes rise{from{transform:translateY(54px)}}
   @keyframes lamp{from{opacity:0}}
   @keyframes up{from{opacity:0;transform:translateY(14px)}}
-  @keyframes grow{from{transform:scaleY(0)}}
   .flow{position:relative;background:var(--gnd);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-1px auto 0;padding:10px max(8px,calc((100% - 760px)/2)) 20px;text-align:center;color:#fff}
   .flow>div{display:flex;flex-direction:column}
   .flow dd{margin:0;font-size:clamp(20px,5.9vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -310,17 +309,15 @@
   #statsView section{margin-top:34px}
   .ds-tiles button,.fd-cats button,.wo-t button{border-radius:14px;box-shadow:none;border-width:2px;transition:transform .15s,border-color .2s,background-color .2s}
   .ds-tiles button:active,.fd-cats button:active,.wo-t button:active{transform:scale(.97)}
-  .ds-tiles button{position:relative;--k:var(--nw);min-height:124px;display:flex;flex-direction:column;background:var(--soft);border-color:transparent;animation:up .5s both}
-  .ds-tiles .pe{--k:var(--pe)}.ds-tiles .mo{--k:var(--mo)}
+  .ds-tiles button{position:relative;--k:var(--nw);--t:var(--tnw);min-height:96px;justify-content:center;display:flex;flex-direction:column;background:var(--t);border-color:transparent;animation:up .5s both}
+  .ds-tiles .pe{--k:var(--pe);--t:var(--tpe)}.ds-tiles .mo{--k:var(--mo);--t:var(--tmo)}
   .ds-tiles button:nth-child(2){animation-delay:.06s}.ds-tiles button:nth-child(3){animation-delay:.12s}.ds-tiles button:nth-child(4){animation-delay:.18s}.ds-tiles button:nth-child(5){animation-delay:.24s}.ds-tiles button:nth-child(6){animation-delay:.3s}.ds-tiles button:nth-child(7){animation-delay:.36s}.ds-tiles button:nth-child(8){animation-delay:.42s}.ds-tiles button:nth-child(9){animation-delay:.48s}.ds-tiles button:nth-child(10){animation-delay:.54s}
   .ds-tiles small{font-size:14.5px;font-weight:500;color:var(--muted)}
   .ds-tiles b{font-size:clamp(25px,7.4vw,31px);font-weight:800;line-height:1.1}
   .ds-tiles b.none{font-size:16px}
   .ds-tiles i{font-size:13px;order:3}
-  .sp{order:4;display:flex;align-items:flex-end;gap:3px;height:30px;margin-top:auto;padding-top:6px}
-  .sp span{flex:1;border-radius:2px 2px 0 0;background:var(--k);transform-origin:bottom;animation:grow .7s .5s cubic-bezier(.2,.8,.3,1) both}
   .ds-tiles button[aria-pressed=true]{background:var(--k);border-color:var(--k);box-shadow:none}
-  .ds-tiles button[aria-pressed=true] *{color:var(--on)}.ds-tiles button[aria-pressed=true] .sp span{background:var(--on)}
+  .ds-tiles button[aria-pressed=true] *{color:var(--on)}
   .ds-box{border-radius:16px;box-shadow:none;border:1.5px solid var(--border)}
   .ds-box h3{font-size:19px;font-weight:700}
   .race{position:relative}
@@ -357,6 +354,13 @@
   .ds-top .flow>div{max-width:none;margin:0;padding:0}
   body.sch .ds-top,body.wo .ds-top{background:linear-gradient(100deg,var(--s1),var(--hill1))}
   @media(max-width:639px){.wo-t.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.wo-t.k3 button{padding:12px}}
+  /* temporary highlight of the main-page button */
+  .ds-open .nw{display:none}
+  .ds-open.hot{position:relative;margin-top:24px;min-height:84px;background:linear-gradient(120deg,#3b1f8f,#c2255c);box-shadow:0 0 0 3px #ffd75e,0 12px 28px rgba(194,37,92,.38)}
+  .ds-open.hot::before{content:"";position:absolute;inset:-3px;border-radius:21px;border:3px solid #ffd75e;pointer-events:none;animation:hotring 2.2s ease-out infinite}
+  .ds-open.hot b{font-size:18px;font-weight:700}.ds-open.hot small{color:#ffe3ee}
+  .ds-open.hot .nw{display:block;position:absolute;top:-13px;right:16px;padding:3px 12px;border-radius:12px;background:#ffd75e;color:#2a1f4d;font-style:normal;font-size:13px;font-weight:700}
+  @keyframes hotring{from{opacity:.9;transform:none}70%,to{opacity:0;transform:scale(1.035,1.2)}}
 </style>
 </head>
 <body>
@@ -799,7 +803,7 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
   </div>
 
   <!-- ===== BODELI DIVISION STATISTICS BUTTON ===== -->
-  <a class="ds-open" id="dsOpen" href="#statistics"><span class="i">📊</span><span><b>Bodeli Division Statistics</b><small>Statistics, scheme progress and contractor work orders</small></span><span class="go" aria-hidden="true">›</span></a>
+  <a class="ds-open" id="dsOpen" href="#statistics"><span class="i">📊</span><span><b>Bodeli Division Statistics</b><small>Statistics, scheme progress and contractor work orders</small></span><em class="nw">NEW</em><span class="go" aria-hidden="true">›</span></a>
 
   <!-- ===== SECTION 2 : MAYUR'S OWN LINKS / APPS =====
        To add a new app: copy one <a ...> line below and change the name and URL. -->
@@ -996,7 +1000,6 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
   for(const k of Object.keys(icons).map(Number)){if(!head[k])continue;const b=el('button');b.type='button';b.dataset.k=k;
     b.className=kind[k];const big0=el('b',has(k)?'':'none',has(k)?(/\d/.test(total[k])?total[k]:'Office-wise'):'Not entered');big0.dataset.t=big0.textContent;
     b.append(el('small','',head[k]),big0);
-    if(has(k)){const sp=el('div','sp'),mx=Math.max(...off.map(r=>num(r[k])));sp.setAttribute('aria-hidden','true');off.forEach(r=>{const q=el('span');q.style.height=(num(r[k])?Math.max(6,num(r[k])/mx*100):0)+'%';sp.append(q);});b.append(sp);}
     if(ASON[k]&&has(k))b.append(el('i','','As on '+ASON[k]));
     if(/[▲▼]/.test(chg[k]||''))b.append(el('i','',chg[k]+' from last month'));b.onclick=()=>{pick(k);if(k===3)$('dht').scrollIntoView();};$('dsTiles').append(b);}
   pick(2);
@@ -1098,6 +1101,8 @@ try{localStorage.setItem('nyDay',key);localStorage.setItem('nyCnt',c+1);}catch(e
     $('woList').replaceChildren(...(list.length?list:[el('p','ds-none','No match. Change the work type, contractor, office, status or search word.')]));
   }
   $('woType').onchange=$('woCon').onchange=$('woOff').onchange=()=>{$('woList').replaceChildren();orders();};$('woQ').oninput=orders;orders();
+  // highlight the main-page button up to and including 9 Jan 2027, then it returns to normal by itself
+  if(new Date()<new Date(2027,0,10))$('dsOpen').classList.add('hot');
   const title=document.title;
   const TAB={'#statistics':['tabStat',''],'#schemes':['tabSch','sch'],'#workorders':['tabWo','wo']};
   function view(){const t=TAB[location.hash];document.body.classList.toggle('stats',!!t);
